@@ -1,15 +1,16 @@
 [project]
 name = "resumebuild"
-version = "0.1.0"
+version = "0.2.0"
 description = "Resume scoring, keyword targeting and ATS templates as an MCP server"
-readme = "../README.md"
+readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "mcp>=2.3,<3",
+    "weasyprint>=62",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8"]
+dev = ["pytest>=8", "pypdf>=4"]
 
 [project.scripts]
 resumebuild = "resumebuild.server:main"

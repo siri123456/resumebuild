@@ -8,12 +8,12 @@ What Rezi offers, and what we take from it:
 
 | Rezi feature | What it does | ResumeBuild plan |
 |---|---|---|
-| Rezi Score | 0-100 score split into Content, Format, Optimization, Best Practices and Application Ready | `score_resume` with 4 categories ✅ (v0.1) |
+| Rezi Score | 0-100 score split into Content, Format, Optimization, Best Practices and Application Ready | `score_resume` with 4 categories ✅ (v0.1). Application Ready checks run on `export_pdf` ✅ |
 | Keyword targeting | Compares the resume to a job description: keywords present vs missing, accept/skip each one | `match_job_keywords` ✅. Accept/skip runs in the `tailor-resume` skill ✅ |
 | ATS simulation | Shows parsed fields and a qualification match % | Parser ✅. "How an ATS sees you" view is Phase 4 |
 | AI writer / bullet generator | Writes summaries and bullets | Claude/ChatGPT writes, guided by our skills ✅ |
 | 18 templates | ATS-friendly layouts with font, spacing and colour options | 3 templates ✅ (simple, modern, compact). More in Phase 4 |
-| PDF / DOCX export | Download | HTML ✅. PDF in Phase 2, DOCX in Phase 4 |
+| PDF / DOCX export | Download | HTML ✅. PDF ✅ (v0.2, `export_pdf`). DOCX in Phase 4 |
 | Cover letter generator | Personalised cover letters | Phase 4 (skill plus a saved cover letter) |
 | AI interview practice | Questions based on the resume, with scores | Phase 6 |
 | Job search / tracker | Job board and application tracking | Phase 6 |
@@ -47,7 +47,7 @@ What Rezi offers, and what we take from it:
 | `save_resume` / `list_resumes` / `get_resume` | write / read | ✅ |
 | `delete_resume` | destructive | ✅ |
 | `list_templates` / `render_resume` (HTML) | read-only | ✅ |
-| `export_pdf` | read-only | Phase 2 |
+| `export_pdf` | read-only | ✅ |
 | `ats_preview` | read-only | Phase 4 |
 | `save_cover_letter` | write | Phase 4 |
 | `account_status` (plan and usage left) | read-only | Phase 3 |

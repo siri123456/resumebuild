@@ -2,7 +2,7 @@
 
 Single-column layouts, real text (no images or tables for content), standard
 section headings - the things applicant tracking systems parse reliably.
-PDF export (from this HTML) is a later checklist item.
+``pdf.py`` turns this same HTML into a PDF.
 """
 
 from __future__ import annotations
@@ -64,7 +64,8 @@ def render_html(resume: Resume, template: str = "simple") -> str:
            "h2{font-size:12pt;text-transform:uppercase;letter-spacing:.05em;margin:16px 0 6px;padding-bottom:2px}"
            ".row{display:flex;justify-content:space-between;gap:12px}"
            ".role{margin-bottom:10px}ul{margin:4px 0 0 18px;padding:0}li{margin:2px 0}"
-           "@page{size:A4;margin:16mm}")
+           "@page{size:A4;margin:16mm}"
+           "@media print{body{max-width:none;margin:0;padding:0}}")
     return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
             f"<title>{escape(c.name)} - Resume</title><style>{css}</style></head>"
             f"<body>{''.join(parts)}</body></html>")

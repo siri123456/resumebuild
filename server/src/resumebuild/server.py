@@ -11,11 +11,14 @@ from __future__ import annotations
 
 import os
 import sys
+from datetime import datetime, timezone
 
 from mcp.server.mcpserver import MCPServer
 from mcp.types import ToolAnnotations
+from starlette.requests import Request
+from starlette.responses import FileResponse, PlainTextResponse, Response
 
-from . import storage
+from . import files, storage
 from .keywords import match_keywords
 from .models import Resume
 from .render import TEMPLATES, render_html
@@ -24,12 +27,12 @@ from .scoring import score_resume as _score
 mcp = MCPServer(
     name="resumebuild",
     title="ResumeBuild",
-    version="0.1.0",
+    version="0.2.0",
     instructions=(
         "ResumeBuild scores resumes, finds missing job keywords, stores resume versions and "
-        "renders ATS-friendly templates. Typical flow: score_resume -> rewrite weak bullets "
-        "yourself -> save_resume -> render_resume. Never invent experience, employers, dates "
-        "or metrics the user has not given you; ask instead."
+        "renders ATS-friendly templates and PDFs. Typical flow: score_resume -> rewrite weak "
+        "bullets yourself -> save_resume -> render_resume or export_pdf. Never invent "
+        "experience, employers, dates or metrics the user has not given you; ask instead."
     ),
 )
 
@@ -100,6 +103,45 @@ def render_resume(resume_id: str, template: str = "simple") -> dict:
     if template not in TEMPLATES:
         raise ValueError(f"Unknown template '{template}'. Options: {', '.join(sorted(TEMPLATES))}")
     return {"template": template, "html": render_html(r, template)}
+
+
+@mcp.tool(title="Export PDF", annotations=READ_ONLY)
+def export_pdf(resume_id: str, template: str = "simple") -> dict:
+    """Export a saved resume as an ATS-friendly PDF. Returns a download link that expires
+    (give it to the user as-is), the page count and an "application ready" check
+    (file name, page count, no images or tables)."""
+    from .pdf import application_ready, render_pdf
+
+    user = _current_user()
+    r = storage.get_resume(user, resume_id)
+    if r is None:
+        raise ValueError(f"No resume with id {resume_id}")
+    if template not in TEMPLATES:
+        raise ValueError(f"Unknown template '{template}'. Options: {', '.join(sorted(TEMPLATES))}")
+    result = render_pdf(r, template)
+    stored = files.put(user, result.data, result.filename)
+    url, expires_at = files.signed_url(user, stored.file_id)
+    return {
+        "url": url,
+        "expires_at": datetime.fromtimestamp(expires_at, timezone.utc).isoformat(timespec="seconds"),
+        "filename": result.filename,
+        "template": template,
+        "pages": result.pages,
+        "size_bytes": len(result.data),
+        "application_ready": application_ready(result),
+    }
+
+
+@mcp.custom_route("/files/{token}", methods=["GET"], include_in_schema=False)
+async def download_file(request: Request) -> Response:
+    """Serve a generated file to whoever holds an unexpired signed link."""
+    found = files.verify_token(request.path_params["token"])
+    stored = files.get(*found) if found else None
+    if stored is None:
+        return PlainTextResponse("This link is invalid or has expired. Export the PDF again.",
+                                 status_code=404)
+    return FileResponse(stored.path, media_type="application/pdf", filename=stored.filename,
+                        headers={"Cache-Control": "private, no-store"})
 
 
 def main() -> None:
