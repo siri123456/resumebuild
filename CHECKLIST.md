@@ -23,17 +23,19 @@ Tick items as you go. ✅ = done in the initial scaffold.
 - [x] Storage (local JSON per user)
 - [x] HTML rendering with 3 ATS-friendly templates
 - [x] MCP server exposing 8 tools with read-only / destructive annotations
-- [x] Unit tests (9 passing) + live HTTP smoke test
-- [ ] Push to GitHub (`git remote add origin … && git push -u origin main`)
+- [x] Unit tests (9 passing) + live HTTP smoke test (now automated in `tests/test_http.py`)
+- [x] Push to GitHub (`git remote add origin … && git push -u origin main`)
 - [ ] Turn on GitHub Actions CI (workflow already in `.github/workflows/ci.yml`)
 - [ ] Test with **MCP Inspector**: `npx @modelcontextprotocol/inspector` → connect to `http://localhost:8000/mcp`
 - [ ] Tune scoring with 20 real resumes (good and bad). Adjust weights until the scores feel right
 
 ## Phase 2: Make it useful end to end
-- [ ] `export_pdf` tool (HTML → PDF with WeasyPrint or Playwright), returning a download link
+- [x] `export_pdf` tool (HTML → PDF with WeasyPrint or Playwright), returning a download link
 - [ ] Store generated files (S3 / Cloudflare R2 / Supabase Storage) with expiring links
+  - [x] Local-disk backend with HMAC-signed expiring links (`files.py`, `/files/<token>`)
+  - [ ] Cloud bucket backend + lifecycle rule to delete old files
 - [ ] `import_resume` from a PDF/DOCX upload (text extraction)
-- [ ] Add a "Application ready" check: file name, page count, no images or tables in content
+- [x] Add a "Application ready" check: file name, page count, no images or tables in content
 - [ ] Improve the keyword list: role-based skill dictionaries (SDET, SWE, PM, data, design, marketing)
 - [ ] Add prompts/skills for: summary writer, bullet rewriter, cover letter
 
