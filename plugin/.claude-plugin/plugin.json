@@ -1,0 +1,8 @@
+{
+  "name": "resumebuild",
+  "version": "0.1.0",
+  "description": "Score, tailor and format resumes for a specific job: ATS score, missing keywords, saved versions and clean templates.",
+  "author": { "name": "Siri" },
+  "homepage": "https://github.com/YOUR_GITHUB_USERNAME/resumebuild",
+  "keywords": ["resume", "cv", "ats", "job search", "career"]
+}
