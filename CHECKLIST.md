@@ -26,6 +26,7 @@ Tick items as you go. ✅ = done in the initial scaffold.
 - [x] Unit tests (9 passing) + live HTTP smoke test (now automated in `tests/test_http.py`)
 - [x] Push to GitHub (`git remote add origin … && git push -u origin main`)
 - [ ] Turn on GitHub Actions CI (workflow already in `.github/workflows/ci.yml`)
+  - Actions is on, but the first run on `main` failed (pip couldn't read `../README.md`). Fixed on the `claude/resumebuild-phase-1-2-yvkfb3` branch; tick this once CI is green on `main`
 - [ ] Test with **MCP Inspector**: `npx @modelcontextprotocol/inspector` → connect to `http://localhost:8000/mcp`
 - [ ] Tune scoring with 20 real resumes (good and bad). Adjust weights until the scores feel right
 
